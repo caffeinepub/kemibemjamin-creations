@@ -1,0 +1,161 @@
+{
+  "kind": "build_request",
+  "title": "Tech-enabled sizing system for KemiBemjamin Creations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity sign-in and a basic app shell with navigation for a tech-enabled sizing system for KemiBemjamin Creations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "After sign-in, users can access the sizing system pages without page errors.",
+        "Navigation includes at minimum: Home, My Measurements, Size Recommendation, and (if authorized) Admin."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a measurement intake flow that lets a user create, edit, and view a personal measurement profile (e.g., bust/chest, waist, hips, height, and any garment-specific measurements needed) and store it persistently per signed-in user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user can create a measurement profile and see it again after a refresh/reload.",
+        "A signed-in user can update their saved measurements and the changes persist.",
+        "Input validation prevents saving clearly invalid values (e.g., negative numbers, empty required fields)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement size chart management in the backend and expose APIs to: create/list/update/delete size charts for garment types (e.g., dress, top, pants) where each chart contains sizes (e.g., XS–XL or numeric) and their measurement ranges.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides stable methods for CRUD operations on garment types, size labels, and measurement ranges.",
+        "Size chart data persists across canister upgrades/redeploys within the same canister state lifecycle.",
+        "APIs enforce that measurement ranges are logically valid (min <= max)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add an admin UI to manage size charts (garment types, sizes, and ranges) and restrict access to authorized principals only.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Non-admin users cannot access admin actions (UI hides controls and backend rejects calls).",
+        "Admins can add/edit/delete garment types and size ranges from the UI and see changes reflected immediately.",
+        "Authorization mechanism is configurable by a backend-maintained admin list (initially containing the canister controller or a settable principal list)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a size recommendation feature that compares a user’s saved measurements against a selected garment type’s size chart and returns the best-fit size (and a clear explanation of which measurements matched or conflicted).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can select a garment type and get a recommended size based on their saved measurements.",
+        "If no size fully matches, the UI shows the closest match or a ‘no exact match’ result with guidance (based on available chart data).",
+        "The result includes an explanation (e.g., ‘Waist fits M, hips fit L’)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a cohesive, distinctive visual theme for the app (colors, typography, spacing, components) suitable for a fashion/atelier brand, and use it consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All main pages share consistent layout, typography, and component styling.",
+        "Theme avoids default-looking styling and is clearly intentional (e.g., warm neutrals, elegant serif headings, clean form styling).",
+        "UI remains accessible (sufficient contrast for text, clear focus states)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Generate and include required static image assets and render them in the UI (store under frontend/public/assets/generated).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a tech enable sizing system for KemiBemjamin Creations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames.",
+        "Home page (or header) displays the brand mark; key measurement screens display the measurement illustration.",
+        "No backend routing is used for these images (served as static assets)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not modify any files under the immutable frontend paths listed in SYSTEM_CONTEXT; compose them from other files instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Payments, checkout, or order management for garments.",
+    "3D sizing/AR body scanning or camera-based measurement capture.",
+    "Third-party authentication providers beyond Internet Identity.",
+    "External databases or third-party backend services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal elegant brand mark with text ‘KemiBemjamin Creations’, monochrome on transparent background (kbc-brandmark.dim_512x512.png)",
+      "Clean line-art illustration of a measuring tape and torso mannequin (no text), on transparent background (sizing-illustration.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

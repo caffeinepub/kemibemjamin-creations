@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for Home, My Measurements, Size Recommendation, and Admin pages with appropriate authentication and authorization gates, wrapped in ThemeProvider and including Toaster for notifications.",
+  "frontend/src/components/AppLayout.tsx": "Shared layout component providing consistent header with brand logo and navigation, responsive mobile menu, and footer with attribution link using Heart icon from lucide-react; dynamically shows/hides navigation items based on authentication and admin status.",
+  "frontend/src/components/LoginButton.tsx": "Reusable login/logout button component using Internet Identity authentication with loading states and error handling, clearing query cache on logout.",
+  "frontend/src/components/ProtectedAppGate.tsx": "Authentication gate component that blocks access to protected pages for unauthenticated users and displays a sign-in prompt with loading state handling.",
+  "frontend/src/components/AdminGate.tsx": "Authorization gate component that restricts access to admin-only pages by checking admin status and displaying AccessDeniedScreen for non-admin users.",
+  "frontend/src/components/AccessDeniedScreen.tsx": "Reusable access denied screen component displaying a clear message when users attempt to access admin areas without proper permissions.",
+  "frontend/src/components/MeasurementForm.tsx": "Comprehensive form component for creating and editing measurement profiles with validation, support for core measurements (bust/chest, waist, hips, height, inseam) and optional garment-specific fields.",
+  "frontend/src/components/SizeChartEditor.tsx": "Admin form component for creating and editing size charts with garment type, multiple sizes, and measurement ranges for each size with client-side validation ensuring min <= max.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring brand mark, hero section, feature cards explaining the sizing system benefits, and step-by-step guide on how to use the system.",
+  "frontend/src/pages/MyMeasurementsPage.tsx": "Measurement profile management page displaying measurement illustration, helpful tips, and the measurement form for creating or updating user measurements with success/error feedback.",
+  "frontend/src/pages/SizeRecommendationPage.tsx": "Size recommendation page allowing users to select a garment type and receive personalized size recommendations with confidence score, fit details, and measurement summary.",
+  "frontend/src/pages/AdminSizeChartsPage.tsx": "Admin dashboard for managing size charts with create, edit, and delete operations, displaying all size charts in a table format with detailed size ranges.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including measurement profiles, size charts (CRUD), size recommendations, and admin status checks with proper cache invalidation.",
+  "frontend/src/index.css": "Global styles with OKLCH-based color system defining warm atelier palette for light mode and sophisticated dark mode with custom CSS variables for consistent theming.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom fonts (Playfair Display serif for headings), OKLCH color tokens, custom border radius, elegant shadows, and animation keyframes."
+}

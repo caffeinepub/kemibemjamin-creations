@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        
+        /* Light mode - Warm atelier palette */
+        --background: 0.98 0.005 40;
+        --foreground: 0.20 0.015 40;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.015 40;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.015 40;
+        
+        --primary: 0.35 0.08 30;
+        --primary-foreground: 0.98 0.005 40;
+        
+        --secondary: 0.92 0.01 40;
+        --secondary-foreground: 0.25 0.015 40;
+        
+        --muted: 0.94 0.008 40;
+        --muted-foreground: 0.50 0.01 40;
+        
+        --accent: 0.88 0.025 35;
+        --accent-foreground: 0.25 0.015 40;
+        
+        --destructive: 0.55 0.20 25;
+        --destructive-foreground: 0.98 0.005 40;
+        
+        --border: 0.90 0.008 40;
+        --input: 0.90 0.008 40;
+        --ring: 0.35 0.08 30;
+        
+        --chart-1: 0.60 0.15 200;
+        --chart-2: 0.65 0.12 160;
+        --chart-3: 0.55 0.18 30;
+        --chart-4: 0.70 0.10 280;
+        --chart-5: 0.50 0.20 350;
+    }
+
+    .dark {
+        /* Dark mode - Sophisticated atelier palette */
+        --background: 0.15 0.015 40;
+        --foreground: 0.95 0.008 40;
+        
+        --card: 0.20 0.015 40;
+        --card-foreground: 0.95 0.008 40;
+        
+        --popover: 0.18 0.015 40;
+        --popover-foreground: 0.95 0.008 40;
+        
+        --primary: 0.75 0.05 35;
+        --primary-foreground: 0.15 0.015 40;
+        
+        --secondary: 0.25 0.015 40;
+        --secondary-foreground: 0.95 0.008 40;
+        
+        --muted: 0.28 0.015 40;
+        --muted-foreground: 0.65 0.01 40;
+        
+        --accent: 0.35 0.025 35;
+        --accent-foreground: 0.95 0.008 40;
+        
+        --destructive: 0.60 0.18 25;
+        --destructive-foreground: 0.95 0.008 40;
+        
+        --border: 0.30 0.015 40;
+        --input: 0.30 0.015 40;
+        --ring: 0.75 0.05 35;
+        
+        --chart-1: 0.65 0.15 200;
+        --chart-2: 0.70 0.12 160;
+        --chart-3: 0.60 0.18 30;
+        --chart-4: 0.75 0.10 280;
+        --chart-5: 0.55 0.20 350;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-serif;
+    }
+}

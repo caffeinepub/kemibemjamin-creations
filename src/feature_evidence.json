@@ -1,0 +1,133 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-and-a-basic-app-shell-with-navigation-for-a-tech-enabled-sizing-system-for-kemibemjamin-creations",
+      "featureTitle": "Implement Internet Identity sign-in and a basic app shell with navigation for a tech-enabled sizing system for KemiBemjamin Creations.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/AdminGate.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProtectedAppGate.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-measurement-intake-flow-that-lets-a-user-create-edit-and-view-a-personal-measurement-profile-e-g-bust-chest-waist-hips-height-and-any-garment-specific-measurements-needed-and-store-it-persistently-per-signed-in-user",
+      "featureTitle": "Create a measurement intake flow that lets a user create, edit, and view a personal measurement profile (e.g., bust/chest, waist, hips, height, and any garment-specific measurements needed) and store it persistently per signed-in user.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MeasurementForm.tsx",
+        "frontend/src/pages/MyMeasurementsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-ui-to-manage-size-charts-garment-types-sizes-and-ranges-and-restrict-access-to-authorized-principals-only",
+      "featureTitle": "Add an admin UI to manage size charts (garment types, sizes, and ranges) and restrict access to authorized principals only.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SizeChartEditor.tsx",
+        "frontend/src/pages/AdminSizeChartsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-size-recommendation-feature-that-compares-a-user-s-saved-measurements-against-a-selected-garment-type-s-size-chart-and-returns-the-best-fit-size-and-a-clear-explanation-of-which-measurements-matched-or-conflicted",
+      "featureTitle": "Implement a size recommendation feature that compares a user’s saved measurements against a selected garment type’s size chart and returns the best-fit size (and a clear explanation of which measurements matched or conflicted).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SizeRecommendationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-distinctive-visual-theme-for-the-app-colors-typography-spacing-components-suitable-for-a-fashion-atelier-brand-and-use-it-consistently-across-all-pages",
+      "featureTitle": "Apply a cohesive, distinctive visual theme for the app (colors, typography, spacing, components) suitable for a fashion/atelier brand, and use it consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-image-assets-and-render-them-in-the-ui-store-under-frontend-public-assets-generated",
+      "featureTitle": "Generate and include required static image assets and render them in the UI (store under frontend/public/assets/generated).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/MyMeasurementsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

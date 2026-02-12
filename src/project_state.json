@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a tech-enabled sizing system for KemiBemjamin Creations.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal elegant brand mark with text ‘KemiBemjamin Creations’, monochrome on transparent background (kbc-brandmark.dim_512x512.png)\n- Clean line-art illustration of a measuring tape and torso mannequin (no text), on transparent background (sizing-illustration.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-basic-app-shell-with-navigation-for-a-tech-enabled-sizing-system-for-kemibemjamin-creations",
+      "title": "Implement Internet Identity sign-in and a basic app shell with navigation for a tech-enabled sizing system for KemiBemjamin Creations.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-measurement-intake-flow-that-lets-a-user-create-edit-and-view-a-personal-measurement-profile-e-g-bust-chest-waist-hips-height-and-any-garment-specific-measurements-needed-and-store-it-persistently-per-signed-in-user",
+      "title": "Create a measurement intake flow that lets a user create, edit, and view a personal measurement profile (e.g., bust/chest, waist, hips, height, and any garment-specific measurements needed) and store it persistently per signed-in user.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-ui-to-manage-size-charts-garment-types-sizes-and-ranges-and-restrict-access-to-authorized-principals-only",
+      "title": "Add an admin UI to manage size charts (garment types, sizes, and ranges) and restrict access to authorized principals only.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-size-recommendation-feature-that-compares-a-user-s-saved-measurements-against-a-selected-garment-type-s-size-chart-and-returns-the-best-fit-size-and-a-clear-explanation-of-which-measurements-matched-or-conflicted",
+      "title": "Implement a size recommendation feature that compares a user’s saved measurements against a selected garment type’s size chart and returns the best-fit size (and a clear explanation of which measurements matched or conflicted).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-distinctive-visual-theme-for-the-app-colors-typography-spacing-components-suitable-for-a-fashion-atelier-brand-and-use-it-consistently-across-all-pages",
+      "title": "Apply a cohesive, distinctive visual theme for the app (colors, typography, spacing, components) suitable for a fashion/atelier brand, and use it consistently across all pages.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-image-assets-and-render-them-in-the-ui-store-under-frontend-public-assets-generated",
+      "title": "Generate and include required static image assets and render them in the UI (store under frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a tech-enabled sizing system for KemiBemjamin Creations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement size chart management in the backend and expose APIs to: create/list/update/delete size charts for garment types (e.g., dress, top, pants) where each chart contains sizes (e.g., XS–XL or numeric) and their measurement ranges.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "KemiBemjamin Creations",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

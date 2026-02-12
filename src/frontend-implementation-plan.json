@@ -1,0 +1,198 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Tech-enabled sizing system for KemiBemjamin Creations (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity sign-in plus an app shell with navigation to Home, My Measurements, Size Recommendation, and Admin (admin-only).",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "After sign-in, users can access the sizing system pages without page errors.",
+        "Navigation includes at minimum: Home, My Measurements, Size Recommendation, and (if authorized) Admin."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell with routing + top navigation, integrating Internet Identity state via the selected component: authorization (Internet Identity + role-based access control). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement a login/logout button using the selected component: authorization (useInternetIdentity hook + logout clearing cached data). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProtectedAppGate.tsx",
+          "operation": "create",
+          "description": "Add an authenticated gate that blocks sizing pages until signed in (and shows a clear sign-in prompt); use the selected component: authorization (guest vs authenticated behavior). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminGate.tsx",
+          "operation": "create",
+          "description": "Create an admin-only gate wrapper that checks admin status from the backend actor and renders an access-denied state for non-admins; use the selected component: authorization (role-based access control UI patterns). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create a reusable access denied screen for unauthorized attempts to view Admin; use the selected component: authorization (Access Control UI guidance). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build a measurement intake flow to create/edit/view the signed-in user’s measurement profile with validation and persistent reload behavior.",
+      "acceptanceCriteria": [
+        "A signed-in user can create a measurement profile and see it again after a refresh/reload.",
+        "A signed-in user can update their saved measurements and the changes persist.",
+        "Input validation prevents saving clearly invalid values (e.g., negative numbers, empty required fields)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMeasurementProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load/save the current user’s measurement profile via the backend actor; use the selected component: authorization (must be signed in before fetching/saving personal data). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/MyMeasurementsPage.tsx",
+          "operation": "create",
+          "description": "Create the My Measurements page with a form for bust/chest, waist, hips, height, inseam, and garment-specific fields; include client-side validation and persist via actor.saveCallerMeasurementProfile; use shadcn-ui form primitives (e.g., Input/Button/Card) for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/MeasurementForm.tsx",
+          "operation": "create",
+          "description": "Extract a reusable measurement form component used for create/edit with validation messages; use shadcn-ui components for inputs and error styling consistency. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the My Measurements page into navigation and routing, ensuring it is reachable only after sign-in (via ProtectedAppGate). Use the selected component: authorization for gated access patterns. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add an admin UI for size chart management and restrict access client-side to authorized principals.",
+      "acceptanceCriteria": [
+        "Non-admin users cannot access admin actions (UI hides controls and backend rejects calls).",
+        "Admins can add/edit/delete garment types and size ranges from the UI and see changes reflected immediately.",
+        "Authorization mechanism is configurable by a backend-maintained admin list (initially containing the canister controller or a settable principal list)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminSizeChartsPage.tsx",
+          "operation": "create",
+          "description": "Create an Admin page for managing size charts (list + create/edit/delete flows) calling backend actor functions; restrict visibility and access via AdminGate. Use shadcn-ui components (Table/Dialog/Button/Input) for management UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSizeCharts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for admin size chart operations (list, create, update, delete) with cache invalidation to reflect changes immediately; handle authorization failures gracefully using the selected component: authorization guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SizeChartEditor.tsx",
+          "operation": "create",
+          "description": "Create a size chart editor (garment type + sizes + measurement ranges, with min<=max client validation) for admin use; use shadcn-ui components for structured editing UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the Admin route, add the Admin nav item only when the user is an admin, and wrap the route with AdminGate. Use the selected component: authorization for role-based navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement size recommendation by comparing saved measurements against a selected garment type size chart and show explanation details.",
+      "acceptanceCriteria": [
+        "Users can select a garment type and get a recommended size based on their saved measurements.",
+        "If no size fully matches, the UI shows the closest match or a ‘no exact match’ result with guidance (based on available chart data).",
+        "The result includes an explanation (e.g., ‘Waist fits M, hips fit L’)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SizeRecommendationPage.tsx",
+          "operation": "create",
+          "description": "Create the Size Recommendation page: select a garment type/size chart, call actor.recommendSize, and render recommended size + matchSummary explanation; require sign-in via ProtectedAppGate and show helpful guidance when there is no exact match. Use shadcn-ui components (Select/Card/Badge) for readable results UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSizeRecommendation.ts",
+          "operation": "create",
+          "description": "Add a hook to fetch size charts for selection and request recommendations; coordinate dependencies on measurement profile presence and handle backend authorization errors per the selected component: authorization guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Size Recommendation page into navigation and routing, ensuring it’s accessible after sign-in and doesn’t error when measurement profile is missing (provide UI prompt to complete measurements). Use the selected component: authorization for authenticated access patterns. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive fashion/atelier visual theme (typography, colors, spacing, components) consistently across pages with accessible contrast and focus states.",
+      "acceptanceCriteria": [
+        "All main pages share consistent layout, typography, and component styling.",
+        "Theme avoids default-looking styling and is clearly intentional (e.g., warm neutrals, elegant serif headings, clean form styling).",
+        "UI remains accessible (sufficient contrast for text, clear focus states)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling with a distinctive atelier theme using CSS variables already referenced by Tailwind (warm neutrals, elegant serif headings, consistent spacing), and ensure accessible focus states and contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme tokens (e.g., radius, typography defaults, any additional brand tokens) to support the cohesive brand look while keeping accessibility in mind."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component (header/nav/content container/footer) used by all pages to enforce consistent spacing, typography, and component styling; use shadcn-ui building blocks where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adopt AppLayout across all routes/pages to ensure consistent theming and layout throughout the application."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Include required generated static images under frontend/public/assets/generated and render them on Home/header and key measurement screens.",
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames.",
+        "Home page (or header) displays the brand mark; key measurement screens display the measurement illustration.",
+        "No backend routing is used for these images (served as static assets)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/kbc-brandmark.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated brand mark asset at the exact required path and filename so the frontend can render it as a static public asset."
+        },
+        {
+          "path": "frontend/public/assets/generated/sizing-illustration.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated sizing illustration asset at the exact required path and filename so the frontend can render it as a static public asset."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create a Home page that renders the brand mark image from frontend/public/assets/generated/kbc-brandmark.dim_512x512.png and introduces the sizing system in English; use AppLayout for consistent styling."
+        },
+        {
+          "path": "frontend/src/pages/MyMeasurementsPage.tsx",
+          "operation": "modify",
+          "description": "Render the measurement illustration from frontend/public/assets/generated/sizing-illustration.dim_1024x1024.png within the My Measurements experience (e.g., header/side panel) to reinforce the sizing theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Home page route into routing and ensure the header/nav displays the brand mark image from frontend/public/assets/generated/kbc-brandmark.dim_512x512.png on applicable screen sizes."
+        }
+      ]
+    }
+  ]
+}
